@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-label="PROJECT">
+<rect width="1600" height="1000" fill="#F7F8FC"/>
+<rect x="90" y="90" width="1420" height="820" rx="54" fill="#111827"/>
+<circle cx="180" cy="170" r="18" fill="#C8A648"/><circle cx="235" cy="170" r="18" fill="#374375"/><circle cx="290" cy="170" r="18" fill="#F7F8FC" opacity=".7"/>
+<rect x="150" y="250" width="400" height="500" rx="30" fill="#374375" opacity=".95"/>
+<rect x="610" y="250" width="840" height="135" rx="30" fill="#FFFFFF" opacity=".08"/>
+<rect x="610" y="425" width="390" height="325" rx="30" fill="#FFFFFF" opacity=".07"/>
+<rect x="1040" y="425" width="410" height="325" rx="30" fill="#FFFFFF" opacity=".07"/>
+<text x="200" y="455" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="700" font-size="56">PROJECT</text>
+<text x="200" y="520" fill="#D1D5DB" font-family="Arial, sans-serif" font-size="26">Replace with verified project artwork</text>
+<text x="200" y="595" fill="#C8A648" font-family="Arial, sans-serif" font-size="20" letter-spacing="3">PORTFOLIO PLACEHOLDER</text>
+</svg>
