@@ -15,7 +15,7 @@ export function SkillsSection() {
   return (
     <section id="skills" className="border-y border-slate-200 bg-white py-20 sm:py-24">
       <Container>
-        <SectionHeading eyebrow={ar ? "المهارات" : "Skills"} title={ar ? "مجموعة أدوات مركزة لبناء منتجات ويب حديثة وآمنة." : "A focused toolkit for secure, modern web products."} description={ar ? "بيانات المهارات مركزية وسهلة التعديل مع تطور خبرتك الموثقة." : "Skill data is centralized and easy to edit as your verified experience evolves."} />
+        <SectionHeading eyebrow={ar ? "المهارات" : "Skills"} title={ar ? "مجموعة أدوات مركزة لبناء منتجات ويب حديثة وآمنة." : "A focused toolkit for secure, modern web products."} description={ar ? "التقنيات والأدوات التي أعمل بها." : "The technologies and tools I work with."} />
         <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
           {skillGroups[language].map((group, index) => {
             const Icon = icons[index];

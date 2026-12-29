@@ -16,8 +16,8 @@ export function ContactForm() {
     const name = String(data.get("name") ?? "");
     const subject = String(data.get("subject") ?? "Portfolio contact");
     const message = String(data.get("message") ?? "");
-    if (profile.email.startsWith("[")) {
-      setStatus(ar ? "أضف بريدك الحقيقي في src/data/profile.ts لتفعيل mailto." : "Add your real email in src/data/profile.ts to enable the mailto fallback.");
+    if (!profile.email) {
+      setStatus(ar ? "البريد غير متاح حاليًا." : "Email is not available yet.");
       return;
     }
     const body = `${ar ? "الاسم" : "Name"}: ${name}\n\n${message}`;

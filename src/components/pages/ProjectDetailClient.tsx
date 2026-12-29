@@ -36,8 +36,6 @@ export function ProjectDetailClient({ slug }: { slug: string }) {
     challenges: "التحديات",
     future: "التحسينات المستقبلية",
     related: "مشاريع ذات صلة",
-    addRole: "[أضف دورك الموثق]",
-    addContent: "[أضف محتوى موثقًا]",
   } : {
     overview: "Project Overview",
     role: "My Role",
@@ -52,8 +50,6 @@ export function ProjectDetailClient({ slug }: { slug: string }) {
     challenges: "Challenges",
     future: "Future Improvements",
     related: "Related Projects",
-    addRole: "[ADD VERIFIED ROLE]",
-    addContent: "[ADD VERIFIED CONTENT]",
   };
 
   const caseItems = [
@@ -63,7 +59,7 @@ export function ProjectDetailClient({ slug }: { slug: string }) {
     [labels.security, project.caseStudy?.security],
     [labels.challenges, project.caseStudy?.challenges],
     [labels.future, project.caseStudy?.futureImprovements],
-  ];
+  ].filter(([, text]) => Boolean(text));
 
   return (
     <div className="pb-20">
@@ -88,8 +84,8 @@ export function ProjectDetailClient({ slug }: { slug: string }) {
       <Container className="pt-14 sm:pt-16">
         {project.sourceNote ? <div className="mb-10 rounded-2xl border border-brand-gold/30 bg-brand-gold/10 p-5 text-sm leading-7 text-slate-700"><strong className="text-brand-ink">{copy.common.sourceNote}:</strong> {project.sourceNote}</div> : null}
         <div className="grid gap-6 lg:grid-cols-3">
-          <article className="rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-2"><h2 className="text-2xl font-semibold text-brand-ink">{labels.overview}</h2><p className="mt-4 leading-8 text-slate-600">{project.shortDescription}</p><p className="mt-5 text-sm font-semibold text-brand-ink">{labels.role}</p><p className="mt-2 text-sm leading-7 text-slate-600">{project.role ?? labels.addRole}</p></article>
-          <article className="rounded-2xl border border-slate-200 bg-brand-ink p-6 text-white"><h2 className="text-lg font-semibold">{labels.technologies}</h2><div className="mt-4 flex flex-wrap gap-2">{project.technologies.map((tech) => <span key={tech} className="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1.5 text-xs text-slate-200">{tech}</span>)}</div></article>
+          <article className="rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-2"><h2 className="text-2xl font-semibold text-brand-ink">{labels.overview}</h2><p className="mt-4 leading-8 text-slate-600">{project.shortDescription}</p>{project.role ? <><p className="mt-5 text-sm font-semibold text-brand-ink">{labels.role}</p><p className="mt-2 text-sm leading-7 text-slate-600">{project.role}</p></> : null}</article>
+          {project.technologies.length ? <article className="rounded-2xl border border-slate-200 bg-brand-ink p-6 text-white"><h2 className="text-lg font-semibold">{labels.technologies}</h2><div className="mt-4 flex flex-wrap gap-2">{project.technologies.map((tech) => <span key={tech} className="rounded-full border border-white/10 bg-white/[0.05] px-3 py-1.5 text-xs text-slate-200">{tech}</span>)}</div></article> : null}
         </div>
 
         <section className="mt-12"><h2 className="text-2xl font-semibold text-brand-ink">{labels.features}</h2><div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{project.features.map((feature) => <div key={feature} className="rounded-xl border border-slate-200 bg-white px-4 py-4 text-sm font-medium text-slate-700">{feature}</div>)}</div></section>
@@ -98,7 +94,7 @@ export function ProjectDetailClient({ slug }: { slug: string }) {
 
         {project.screenshots?.length ? <section className="mt-12"><h2 className="text-2xl font-semibold text-brand-ink">{labels.screenshots}</h2><div className="mt-5 grid gap-5 md:grid-cols-2">{project.screenshots.map((shot) => <figure key={shot.src} className="overflow-hidden rounded-2xl border border-slate-200 bg-white"><div className="relative aspect-[16/10] bg-slate-100"><Image src={shot.src} alt={shot.alt} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" /></div><figcaption className="border-t border-slate-200 p-4 text-sm leading-6 text-slate-500">{shot.caption}</figcaption></figure>)}</div></section> : null}
 
-        <section className="mt-12"><h2 className="text-2xl font-semibold text-brand-ink">{labels.caseStudy}</h2><div className="mt-5 grid gap-5 lg:grid-cols-2">{caseItems.map(([title, text]) => <article key={title} className="rounded-2xl border border-slate-200 bg-white p-6"><h3 className="text-lg font-semibold text-brand-ink">{title}</h3><p className="mt-3 text-sm leading-7 text-slate-600">{text || labels.addContent}</p></article>)}</div></section>
+        <section className="mt-12"><h2 className="text-2xl font-semibold text-brand-ink">{labels.caseStudy}</h2><div className="mt-5 grid gap-5 lg:grid-cols-2">{caseItems.map(([title, text]) => <article key={title} className="rounded-2xl border border-slate-200 bg-white p-6"><h3 className="text-lg font-semibold text-brand-ink">{title}</h3><p className="mt-3 text-sm leading-7 text-slate-600">{text}</p></article>)}</div></section>
 
         {related.length ? <section className="mt-16"><h2 className="text-2xl font-semibold text-brand-ink">{labels.related}</h2><div className="mt-6 grid gap-6 lg:grid-cols-2">{related.map((item) => <ProjectCard key={item.slug} project={item} />)}</div></section> : null}
       </Container>

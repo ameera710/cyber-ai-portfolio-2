@@ -55,8 +55,11 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {"slug": "license-registry", "title": "Professional License Registry", "category": ["Cybersecurity", "Full Stack"], "featured": true, "githubUrl": "https://github.com/ameera710/license-registry", "image": "/projects/dashboard.png", "shortDescription": "A permissioned blockchain prototype for managing professional licenses with Hyperledger Fabric.", "description": "A prototype built with Hyperledger Fabric, a Node.js REST API, a bilingual web interface and IPFS for PDF documents. Three organizations issue, check and track licenses, with only the document hash and identifier stored on the ledger.", "technologies": ["Hyperledger Fabric", "Node.js", "REST API", "IPFS", "JavaScript", "HTML", "CSS", "Hyperledger Caliper"], "features": ["Issue, renew, suspend, reinstate and revoke licenses", "PDF verification by document hash", "Chronological license history", "Three organizations with separate identities", "English and Arabic interface", "Performance benchmarks with Caliper"], "securityHighlights": ["Permissioned network with organization identities", "Endorsement by a majority of organizations (2 of 3)", "Role-restricted API endpoints", "Full PDF kept off-chain; hash and identifier on the ledger"], "screenshots": [{"src": "/projects/dashboard.png", "alt": "License dashboard", "caption": "License dashboard"}, {"src": "/projects/admin.png", "alt": "License administration", "caption": "License administration"}, {"src": "/projects/verify.png", "alt": "License verification", "caption": "License verification"}, {"src": "/projects/history.png", "alt": "License history", "caption": "License history"}, {"src": "/projects/dashboard-ar.png", "alt": "Arabic interface", "caption": "Arabic interface"}], "caseStudy": {"problem": "Organizations need to check a professional license status and history from a record they can all trust.", "solution": "A shared permissioned ledger where the licensing authority manages licenses and hospitals and the ministry verify them.", "architecture": "Web UI, Node.js REST API, Hyperledger Fabric 2.5 network with a Raft orderer, and IPFS for documents."}, "ar": {"title": "سجل التراخيص المهنية", "shortDescription": "نموذج أولي لإدارة التراخيص المهنية على بلوك تشين خاص باستخدام Hyperledger Fabric.", "description": "نموذج أولي مبني على Hyperledger Fabric وواجهة REST API بـ Node.js وواجهة ويب ثنائية اللغة وIPFS لملفات PDF. ثلاث جهات تصدر التراخيص وتتحقق منها وتتابعها، ولا يُحفظ على السجل إلا بصمة المستند ومعرّفه.", "features": ["إصدار وتجديد وإيقاف وإعادة وإلغاء التراخيص", "التحقق من ملف PDF ببصمة المستند", "سجل زمني للترخيص", "ثلاث جهات بهويات منفصلة", "واجهة عربية وإنجليزية", "قياس الأداء باستخدام Caliper"], "securityHighlights": ["شبكة خاصة بهويات للجهات", "اعتماد أغلبية الجهات (2 من 3)", "صلاحيات على واجهة API حسب الدور", "ملف PDF خارج السلسلة والبصمة والمعرّف على السجل"], "screenshots": [{"src": "/projects/dashboard.png", "alt": "لوحة التراخيص", "caption": "لوحة التراخيص"}, {"src": "/projects/admin.png", "alt": "إدارة التراخيص", "caption": "إدارة التراخيص"}, {"src": "/projects/verify.png", "alt": "التحقق من الترخيص", "caption": "التحقق من الترخيص"}, {"src": "/projects/history.png", "alt": "سجل الترخيص", "caption": "سجل الترخيص"}, {"src": "/projects/dashboard-ar.png", "alt": "الواجهة العربية", "caption": "الواجهة العربية"}], "caseStudy": {"problem": "تحتاج الجهات للتحقق من حالة الترخيص المهني وتاريخه من سجل موثوق للجميع.", "solution": "سجل مشترك خاص تدير فيه جهة الترخيص التراخيص، وتتحقق منها المستشفيات والوزارة.", "architecture": "واجهة ويب وREST API بـ Node.js وشبكة Hyperledger Fabric 2.5 مع Raft، وIPFS للمستندات."}}},
   {
     slug: "it-support-ticket-management-system",
+    githubUrl: "https://github.com/ameera710/IT-Support-Ticket-System",
+    screenshots: [{"src": "/projects/01-dashboard.png", "alt": "Dashboard", "caption": "Dashboard"}, {"src": "/projects/02-all-tickets.png", "alt": "All tickets", "caption": "All tickets"}, {"src": "/projects/03-user-management.png", "alt": "User management", "caption": "User management"}, {"src": "/projects/04-ticket-details.png", "alt": "Ticket details", "caption": "Ticket details"}],
     title: "IT Support Ticket Management System",
     category: ["Cybersecurity", "Web Development", "Full Stack"],
     featured: true,
@@ -89,36 +92,20 @@ export const projects: Project[] = [
       "CSRF tokens",
       "Server-side role checks",
     ],
-    role: "[ADD YOUR VERIFIED ROLE]",
-    githubUrl: "[ADD GITHUB URL]",
-    liveUrl: "[ADD LIVE DEMO URL IF AVAILABLE]",
-    image: "/projects/it-support-overview.svg",
-    screenshots: [
-      { src: "/projects/it-support-login.svg", alt: "Login page placeholder", caption: "Login page — replace with the real project screenshot." },
-      { src: "/projects/it-support-dashboard.svg", alt: "Dashboard placeholder", caption: "Dashboard — replace with the real project screenshot." },
-      { src: "/projects/it-support-create.svg", alt: "Create ticket placeholder", caption: "Create ticket — replace with the real project screenshot." },
-      { src: "/projects/it-support-list.svg", alt: "Ticket list placeholder", caption: "Ticket list — replace with the real project screenshot." },
-      { src: "/projects/it-support-detail.svg", alt: "Ticket detail placeholder", caption: "Ticket details — replace with the real project screenshot." },
-      { src: "/projects/it-support-db.svg", alt: "Database structure placeholder", caption: "Database structure — replace with the verified schema image." },
-    ],
-    sourceNote:
-      "The portfolio brief references an additional project file as the authoritative source, but that project file was not included with this delivery. The case study below therefore uses only facts stated in the provided brief and leaves unsupported details editable.",
+    image: "/projects/01-dashboard.png",
     caseStudy: {
       problem:
         "Internal IT support requests need a clear way to be created, tracked, prioritized, reviewed, and resolved without losing role boundaries or ticket context.",
       solution:
         "A responsive PHP/MySQL helpdesk workflow with authenticated access, role-based authorization, dashboard statistics, search and filters, ticket management, and resolution notes.",
       architecture:
-        "Verified from the brief: PHP 8+ application layer, MySQL database, SQL access through PDO, and a browser-based HTML/CSS/JavaScript interface. Add deeper architecture details only after reviewing the real repository.",
+        "PHP 8+ application layer, MySQL database, SQL access through PDO, and a browser-based HTML/CSS/JavaScript interface.",
       security:
-        "The brief explicitly lists password hashing and verification, PDO prepared statements, output escaping, session protection, server-side validation, CSRF tokens, and server-side role checks.",
-      challenges:
-        "[ADD VERIFIED IMPLEMENTATION CHALLENGES FROM THE PROJECT SOURCE]",
-      futureImprovements:
-        "[ADD VERIFIED OR PLANNED FUTURE IMPROVEMENTS]",
+        "Includes password hashing and verification, PDO prepared statements, output escaping, session protection, server-side validation, CSRF tokens, and server-side role checks.",
     },
     ar: {
       title: "نظام إدارة تذاكر الدعم الفني",
+      screenshots: [{"src": "/projects/01-dashboard.png", "alt": "لوحة التحكم", "caption": "لوحة التحكم"}, {"src": "/projects/02-all-tickets.png", "alt": "كل التذاكر", "caption": "كل التذاكر"}, {"src": "/projects/03-user-management.png", "alt": "إدارة المستخدمين", "caption": "إدارة المستخدمين"}, {"src": "/projects/04-ticket-details.png", "alt": "تفاصيل التذكرة", "caption": "تفاصيل التذكرة"}],
       shortDescription: "تطبيق Helpdesk متجاوب مبني باستخدام PHP وMySQL لإنشاء وتتبع وحل طلبات الدعم الفني الداخلية.",
       description: "يوفر المشروع سير عمل منظمًا للدعم الداخلي مع صلاحيات تعتمد على الأدوار، وإدارة كاملة للتذاكر، والبحث والتصفية، وعرض التفاصيل، وملاحظات الحل، وإحصائيات لوحة التحكم.",
       features: [
@@ -145,36 +132,26 @@ export const projects: Project[] = [
         "CSRF Tokens",
         "التحقق من الصلاحيات في الخادم",
       ],
-      role: "[أضف دورك الموثق]",
-      screenshots: [
-        { src: "/projects/it-support-login.svg", alt: "صورة مؤقتة لصفحة تسجيل الدخول", caption: "صفحة تسجيل الدخول — استبدلها بصورة المشروع الفعلية." },
-        { src: "/projects/it-support-dashboard.svg", alt: "صورة مؤقتة للوحة التحكم", caption: "لوحة التحكم — استبدلها بصورة المشروع الفعلية." },
-        { src: "/projects/it-support-create.svg", alt: "صورة مؤقتة لإنشاء تذكرة", caption: "إنشاء تذكرة — استبدلها بصورة المشروع الفعلية." },
-        { src: "/projects/it-support-list.svg", alt: "صورة مؤقتة لقائمة التذاكر", caption: "قائمة التذاكر — استبدلها بصورة المشروع الفعلية." },
-        { src: "/projects/it-support-detail.svg", alt: "صورة مؤقتة لتفاصيل التذكرة", caption: "تفاصيل التذكرة — استبدلها بصورة المشروع الفعلية." },
-        { src: "/projects/it-support-db.svg", alt: "صورة مؤقتة لهيكل قاعدة البيانات", caption: "هيكل قاعدة البيانات — استبدله بصورة المخطط الموثق." },
-      ],
-      sourceNote: "تشير مواصفات الـPortfolio إلى ملف مشروع إضافي بوصفه المصدر الأساسي، لكنه لم يكن مرفقًا مع هذه النسخة؛ لذلك تعتمد دراسة الحالة هنا فقط على المعلومات المذكورة صراحة، وتبقى التفاصيل غير الموثقة قابلة للتعديل.",
       caseStudy: {
         problem: "تحتاج طلبات الدعم الفني الداخلية إلى طريقة واضحة للإنشاء والتتبع وتحديد الأولوية والمراجعة والحل مع الحفاظ على حدود الصلاحيات وسياق كل تذكرة.",
         solution: "نظام Helpdesk متجاوب باستخدام PHP وMySQL مع تسجيل دخول وصلاحيات حسب الدور وإحصائيات ولوحات بحث وتصفية وإدارة للتذاكر وملاحظات للحل.",
-        architecture: "الموثق من المواصفات: طبقة تطبيق PHP 8+، وقاعدة بيانات MySQL، والوصول إلى SQL عبر PDO، وواجهة متصفح باستخدام HTML وCSS وJavaScript. أضف تفاصيل أعمق فقط بعد مراجعة المستودع الفعلي.",
-        security: "تذكر المواصفات صراحة تشفير كلمات المرور والتحقق منها، وPDO Prepared Statements، وOutput Escaping، وحماية Sessions، والتحقق من البيانات على الخادم، وCSRF Tokens، والتحقق من الصلاحيات في الخادم.",
-        challenges: "[أضف تحديات التنفيذ الموثقة من مصدر المشروع]",
-        futureImprovements: "[أضف التحسينات المستقبلية الموثقة أو المخطط لها]",
+        architecture: "طبقة تطبيق PHP 8+، وقاعدة بيانات MySQL، والوصول إلى SQL عبر PDO، وواجهة متصفح باستخدام HTML وCSS وJavaScript.",
+        security: "يشمل تشفير كلمات المرور والتحقق منها، وPDO Prepared Statements، وOutput Escaping، وحماية Sessions، والتحقق من البيانات على الخادم، وCSRF Tokens، والتحقق من الصلاحيات في الخادم.",
       },
     },
   },
   {
     slug: "inteleye",
+    role: "Contributed to the development of the platform.",
+    liveUrl: "https://www.inteleye-sa.com",
     title: "INTELEYE",
     category: ["AI", "Web Development"],
     featured: true,
     shortDescription:
       "An AI-focused customer review analysis project centered on turning customer feedback into useful analytics and dashboard insights.",
     description:
-      "INTELEYE is presented here only with the capabilities explicitly requested in the supplied brief: artificial intelligence, customer review analysis, data analytics, dashboard design, web development, and user experience.",
-    technologies: ["[ADD VERIFIED TECHNOLOGIES FROM PROJECT FILES]"],
+      "INTELEYE applies artificial intelligence to customer review analysis, combining data analytics, dashboard design, web development, and user experience.",
+    technologies: [],
     features: [
       "Artificial intelligence focus",
       "Customer review analysis",
@@ -183,34 +160,16 @@ export const projects: Project[] = [
       "Web development",
       "User experience",
     ],
-    role: "[ADD YOUR VERIFIED ROLE]",
-    githubUrl: "[ADD GITHUB URL]",
-    liveUrl: "[ADD LIVE WEBSITE URL]",
     image: "/projects/inteleye-overview.svg",
-    screenshots: [
-      { src: "/projects/inteleye-dashboard.svg", alt: "INTELEYE dashboard placeholder", caption: "Dashboard — replace with a verified INTELEYE screenshot." },
-      { src: "/projects/inteleye-analysis.svg", alt: "INTELEYE analysis placeholder", caption: "Analysis view — replace with a verified project screenshot." },
-    ],
-    sourceNote:
-      "No INTELEYE project files were attached with the portfolio brief, so model names, datasets, APIs, accuracy metrics, customers, revenue, usage numbers, and production claims are intentionally omitted.",
     caseStudy: {
-      problem:
-        "[ADD THE VERIFIED CUSTOMER PROBLEM FROM INTELEYE PROJECT MATERIALS]",
       solution:
-        "AI-assisted analysis of customer reviews with analytics and dashboard-oriented presentation, as described in the supplied brief.",
-      architecture:
-        "[ADD VERIFIED ARCHITECTURE FROM PROJECT FILES]",
-      security:
-        "[ADD ONLY VERIFIED SECURITY MEASURES FROM PROJECT FILES]",
-      challenges:
-        "[ADD VERIFIED KEY CHALLENGES FROM PROJECT FILES]",
-      futureImprovements:
-        "[ADD VERIFIED OR PLANNED FUTURE IMPROVEMENTS]",
+        "AI-assisted analysis of customer reviews with analytics and dashboard-oriented presentation.",
     },
     ar: {
       title: "INTELEYE",
+      role: "ساهمت في تطوير المنصة.",
       shortDescription: "مشروع يركز على تحليل تقييمات العملاء بالذكاء الاصطناعي وتحويل الملاحظات إلى تحليلات ورؤى قابلة للعرض في لوحات المعلومات.",
-      description: "يُعرض INTELEYE هنا بالقدرات المذكورة فقط في المواد المتوفرة: الذكاء الاصطناعي، وتحليل تقييمات العملاء، وتحليلات البيانات، وتصميم لوحات المعلومات، وتطوير الويب، وتجربة المستخدم.",
+      description: "يطبق INTELEYE الذكاء الاصطناعي على تحليل تقييمات العملاء، ويجمع بين تحليلات البيانات وتصميم لوحات المعلومات وتطوير الويب وتجربة المستخدم.",
       features: [
         "التركيز على الذكاء الاصطناعي",
         "تحليل تقييمات العملاء",
@@ -219,19 +178,8 @@ export const projects: Project[] = [
         "تطوير الويب",
         "تجربة المستخدم",
       ],
-      role: "[أضف دورك الموثق]",
-      screenshots: [
-        { src: "/projects/inteleye-dashboard.svg", alt: "صورة مؤقتة للوحة INTELEYE", caption: "لوحة المعلومات — استبدلها بصورة موثقة من INTELEYE." },
-        { src: "/projects/inteleye-analysis.svg", alt: "صورة مؤقتة لتحليل INTELEYE", caption: "واجهة التحليل — استبدلها بصورة موثقة من المشروع." },
-      ],
-      sourceNote: "لم تكن ملفات مشروع INTELEYE مرفقة مع مواصفات الـPortfolio، لذلك تم تجنب ذكر أسماء نماذج أو مجموعات بيانات أو APIs أو نسب دقة أو عملاء أو إيرادات أو أرقام استخدام أو ادعاءات تشغيل Production غير موثقة.",
       caseStudy: {
-        problem: "[أضف مشكلة العميل الموثقة من مواد مشروع INTELEYE]",
-        solution: "تحليل مدعوم بالذكاء الاصطناعي لتقييمات العملاء مع تقديم النتائج بصيغة تحليلات ولوحات معلومات، وفقًا لما ورد في المواد المتوفرة.",
-        architecture: "[أضف البنية التقنية الموثقة من ملفات المشروع]",
-        security: "[أضف إجراءات الأمان الموثقة فقط من ملفات المشروع]",
-        challenges: "[أضف التحديات الرئيسية الموثقة من ملفات المشروع]",
-        futureImprovements: "[أضف التحسينات المستقبلية الموثقة أو المخطط لها]",
+        solution: "تحليل مدعوم بالذكاء الاصطناعي لتقييمات العملاء مع تقديم النتائج بصيغة تحليلات ولوحات معلومات.",
       },
     },
   },

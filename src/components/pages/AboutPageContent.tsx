@@ -23,7 +23,7 @@ export function AboutPageContent() {
   return (
     <div className="py-16 sm:py-20">
       <Container>
-        <SectionHeading eyebrow={ar ? "نبذة عني" : "About"} title={ar ? "منهج يوازن بين المنتج والبرمجيات الآمنة وتجارب الويب الذكية." : "A product-minded approach to secure software and intelligent web experiences."} description={ar ? "التاريخ الشخصي متروك للتعديل عمدًا حتى لا يتضمن الـPortfolio أي تعليم أو وظائف أو جهات أو إنجازات غير موثقة." : "Personal history is intentionally left editable so the portfolio never invents unverified education, roles, employers, or achievements."} />
+        <SectionHeading eyebrow={ar ? "نبذة عني" : "About"} title={ar ? "منهج يوازن بين المنتج والبرمجيات الآمنة وتجارب الويب الذكية." : "A product-minded approach to secure software and intelligent web experiences."} description={ar ? "اهتماماتي وطريقتي في بناء المنتجات الرقمية." : "My interests and how I build digital products."} />
         <div className="mt-10 grid gap-6 lg:grid-cols-[1.1fr_.9fr]">
           <article className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm sm:p-9">
             <h2 className="text-2xl font-semibold text-brand-ink">{ar ? "الملف المهني" : "Professional profile"}</h2>

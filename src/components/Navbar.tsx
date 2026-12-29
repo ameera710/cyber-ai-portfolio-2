@@ -3,17 +3,13 @@
 import Link from "next/link";
 import { Github, Languages, Linkedin, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { profile } from "@/data/profile";
+import { getProfile } from "@/data/profile";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { ui } from "@/i18n/ui";
-
-function safeHref(value: string) {
-  return value.startsWith("[") ? "#" : value;
-}
-
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const { language, toggleLanguage } = useLanguage();
+  const profile = getProfile(language);
   const copy = ui[language];
   const links = [
     { href: "/", label: copy.nav.home },
@@ -50,12 +46,12 @@ export function Navbar() {
           <button type="button" onClick={toggleLanguage} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-brand-navy transition hover:border-brand-gold/60" aria-label="Switch language">
             <Languages className="h-4 w-4" /> {copy.nav.language}
           </button>
-          <a href={safeHref(profile.github)} aria-label="GitHub" className="rounded-lg p-2 text-slate-600 transition hover:bg-white hover:text-brand-navy">
+          <a href={profile.github} aria-label="GitHub" className="rounded-lg p-2 text-slate-600 transition hover:bg-white hover:text-brand-navy">
             <Github className="h-5 w-5" />
           </a>
-          <a href={safeHref(profile.linkedin)} aria-label="LinkedIn" className="rounded-lg p-2 text-slate-600 transition hover:bg-white hover:text-brand-navy">
+          {profile.linkedin ? <a href={profile.linkedin} aria-label="LinkedIn" className="rounded-lg p-2 text-slate-600 transition hover:bg-white hover:text-brand-navy">
             <Linkedin className="h-5 w-5" />
-          </a>
+          </a> : null}
           <Link href="/contact" className="ms-2 rounded-xl bg-brand-navy px-4 py-2.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#2f3965]">
             {copy.nav.contactMe}
           </Link>
@@ -87,12 +83,12 @@ export function Navbar() {
               </Link>
             ))}
             <div className="mt-8 flex items-center gap-3">
-              <a href={safeHref(profile.github)} className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold">
+              <a href={profile.github} className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold">
                 <Github className="h-4 w-4" /> GitHub
               </a>
-              <a href={safeHref(profile.linkedin)} className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold">
+              {profile.linkedin ? <a href={profile.linkedin} className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold">
                 <Linkedin className="h-4 w-4" /> LinkedIn
-              </a>
+              </a> : null}
             </div>
           </nav>
         </div>

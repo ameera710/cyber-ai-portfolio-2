@@ -15,6 +15,7 @@ export default function HomePage() {
       <FeaturedProjects />
       <CyberAiSection />
       <ExperienceSection />
+      
       <ContactSection />
     </>
   );

@@ -61,7 +61,7 @@ export function Hero() {
                 ))}
               </div>
               <div className="mt-6 rounded-xl border border-brand-gold/20 bg-brand-gold/10 p-4 text-sm leading-6 text-slate-300">
-                {isArabic ? "مصمم لإظهار العمق التقني دون المبالغة في المؤهلات أو الادعاءات غير الموثقة." : "Built to communicate technical depth without overstating unverified credentials or project claims."}
+                {isArabic ? "أهتم بالأمان والوضوح في كل ما أبنيه." : "I care about security and clarity in everything I build."}
               </div>
             </div>
           </motion.div>

@@ -6,7 +6,7 @@ import { profile } from "@/data/profile";
 import { LanguageProvider } from "@/i18n/LanguageProvider";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://example.com"),
+  metadataBase: new URL("https://portfolio-chi-topaz-77.vercel.app"),
   title: {
     default: `${profile.name} — Cybersecurity, AI & Web Development`,
     template: `%s — ${profile.name}`,
