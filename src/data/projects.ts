@@ -160,7 +160,8 @@ export const projects: Project[] = [
       "Web development",
       "User experience",
     ],
-    image: "/projects/inteleye-overview.svg",
+    image: "/projects/inteleye-home.png",
+    screenshots: [{ src: "/projects/inteleye-home.png", alt: "INTELEYE home page", caption: "Home page" }],
     caseStudy: {
       solution:
         "AI-assisted analysis of customer reviews with analytics and dashboard-oriented presentation.",
@@ -168,6 +169,7 @@ export const projects: Project[] = [
     ar: {
       title: "INTELEYE",
       role: "ساهمت في تطوير المنصة.",
+      screenshots: [{ src: "/projects/inteleye-home.png", alt: "الصفحة الرئيسية لموقع INTELEYE", caption: "الصفحة الرئيسية" }],
       shortDescription: "مشروع يركز على تحليل تقييمات العملاء بالذكاء الاصطناعي وتحويل الملاحظات إلى تحليلات ورؤى قابلة للعرض في لوحات المعلومات.",
       description: "يطبق INTELEYE الذكاء الاصطناعي على تحليل تقييمات العملاء، ويجمع بين تحليلات البيانات وتصميم لوحات المعلومات وتطوير الويب وتجربة المستخدم.",
       features: [
